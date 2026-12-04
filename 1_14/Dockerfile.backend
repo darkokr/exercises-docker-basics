@@ -1,1 +1,19 @@
-# use here COPY 1_13 .
+FROM golang:1.16.15-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache gcc musl-dev
+
+COPY 1_13/ .
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENV PORT=8080
+
+RUN go build -o server
+RUN go test ./...
+
+
+
+EXPOSE 8080
+
+CMD ["./server"]
