@@ -1,0 +1,9 @@
+FROM alpine:latest
+
+WORKDIR /app
+
+COPY product.sh .
+
+RUN chmod +x product.sh
+
+CMD ["./product.sh"]
